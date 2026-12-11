@@ -369,6 +369,14 @@ a { color: inherit; }
 .depoimentos blockquote { margin: 0; padding: .85rem 1rem; background: var(--cor-elevada); border-left: 3px solid var(--cor-principal); border-radius: 10px; color: var(--cor-texto-suave); font-size: .95rem; line-height: 1.5; }
 .depoimentos__autor { margin: 0; font-size: .85rem; color: var(--cor-texto-apagado); }
 </style>
+<!-- Pixel da Meta 2349332092520390 (mesmo da Masterclass, decisão da dona em 2026-12-11, sem aviso de cookies): PageView ao abrir e InitiateCheckout no clique de botão para a Cakto (R$ 297). A compra (Purchase) é da Cakto, não daqui. -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','2349332092520390');
+fbq('track','PageView');
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="https://pay.cakto.com.br/"]');if(!a)return;fbq('track','InitiateCheckout',{value:297,currency:'BRL',content_name:'Metodo VPA',content_type:'product'})});
+</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=2349332092520390&amp;ev=PageView&amp;noscript=1"></noscript>
 </head>
 <body>
     <main class="pagina">
