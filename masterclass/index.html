@@ -370,6 +370,20 @@ a { color: inherit; }
 .depoimentos__titulo { font-weight: 700; color: var(--cor-principal-clara); font-size: 1.05rem; }
 .depoimentos blockquote { margin: 0; padding: .85rem 1rem; background: var(--cor-elevada); border-left: 3px solid var(--cor-principal); border-radius: 10px; color: var(--cor-texto-suave); font-size: .95rem; line-height: 1.5; }
 .depoimentos__autor { margin: 0; font-size: .85rem; color: var(--cor-texto-apagado); }
+
+/* Botões da Cakto (1 clique): o mesmo visual do botão de compra e do link de recusa da página. */
+.cakto-botoes { display: flex; flex-direction: column; align-items: stretch; gap: var(--esp-3); width: 100%; }
+cakto-upsell-accept::part(button) {
+    width: 100%; min-height: var(--botao-altura-grande); padding: var(--esp-3) var(--esp-6);
+    border: 2px solid color-mix(in srgb, var(--cor-botao) 45%, transparent); border-radius: var(--raio-pilula);
+    background: radial-gradient(at 50% 100%, var(--cor-botao) 0%, var(--cor-botao-media) 50%, var(--cor-botao-escura) 100%);
+    box-shadow: var(--sombra-botao); color: var(--cor-sobre-botao);
+    font-family: inherit; font-size: var(--fs-botao); font-weight: 700; text-transform: uppercase; cursor: pointer;
+}
+cakto-upsell-reject::part(button) {
+    background: none; border: 0; min-height: 44px; padding: var(--esp-3) var(--esp-4);
+    font-family: inherit; font-size: 0.9375rem; color: rgb(190 190 190 / 0.7); text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
+}
 </style>
 <!-- Pixel da Meta 2349332092520390 (mesmo da Masterclass, decisão da dona em 2026-12-11, sem aviso de cookies): PageView ao abrir e InitiateCheckout no clique de botão para a Cakto (R$ 297). A compra (Purchase) é da Cakto, não daqui. -->
 <script>
@@ -461,12 +475,26 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
                     </div>
                 </div>
                 <div class="oferta__cta">
-                    <a class="botao botao--compra" href="https://pay.cakto.com.br/87b4bs8_1397985" data-campo="botao_link">
-                        <span data-campo="botao_texto">Quero entrar na Masterclass</span>
-                    </a>
-                    <p class="oferta__garantia" data-campo="garantia_texto">Garantia de 7 dias a partir da compra</p>
+                    <!-- Botões de 1 clique da Cakto (Gerador de Upsell, produto do Gestor, oferta 87b4bs8), colocados em 2026-12-13 a pedido da dona.
+                         Aceitou: área de membros. Recusou: ../kit/. Quem pagou o Gestor no cartão compra sem digitar o cartão de novo. -->
+                    <cakto-upsell-buttons class="cakto-botoes">
+                        <cakto-upsell-accept
+                            bg-color="#0f7865"
+                            text-color="#ffffff"
+                            upsell-accept-url="members_area"
+                            offer-id="87b4bs8"
+                            app-base-url="https://app.cakto.com.br"
+                            offer-type="upsell"
+                            upsell-reject-url="https://edlainelima.github.io/gestor-upsell/kit/"
+                        >Quero entrar na Masterclass</cakto-upsell-accept>
+                        <p class="oferta__garantia" data-campo="garantia_texto">Garantia de 7 dias a partir da compra</p>
+                        <cakto-upsell-reject
+                            upsell-reject-url="https://edlainelima.github.io/gestor-upsell/kit/"
+                        >Não desejo no momento</cakto-upsell-reject>
+                    </cakto-upsell-buttons>
+                    <noscript><a class="botao botao--compra" href="https://pay.cakto.com.br/87b4bs8_1397985">Quero entrar na Masterclass</a></noscript>
+                    <script src="https://caktoscripts.nyc3.cdn.digitaloceanspaces.com/upsell.js" defer></script>
                     <!-- WhatsApp tirado a pedido da dona (2026-12-11). -->
-                    <a class="recusa__link" href="../kit/" data-campo="recusa_link">Não desejo no momento</a>
                 </div>
 
             </div>
