@@ -311,6 +311,20 @@ a { color: inherit; }
     *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
 }
 
+
+/* Botões da Cakto (1 clique): o mesmo visual do botão de compra e do link de recusa da página. */
+.cakto-botoes { display: block; width: 100%; }
+cakto-upsell-accept::part(button) {
+    width: 100%; min-height: var(--botao-altura); padding: var(--esp-3) var(--esp-6);
+    border: 2px solid color-mix(in srgb, var(--cor-degrade-2) 45%, transparent); border-radius: var(--raio-pilula);
+    background: var(--degrade);
+    box-shadow: var(--sombra-botao); color: var(--cor-sobre-degrade);
+    font-family: inherit; font-size: var(--fs-botao); font-weight: 700; text-transform: uppercase; cursor: pointer;
+}
+cakto-upsell-reject::part(button) {
+    background: none; border: 0; min-height: 44px; padding: var(--esp-3) var(--esp-4);
+    font-family: inherit; font-size: var(--fs-pequeno); color: var(--cor-texto-rodape); text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
+}
 </style>
 <!-- Pixel da Meta 2349332092520390 (mesmo da Masterclass, decisão da dona em 2026-12-11, sem aviso de cookies): PageView ao abrir e InitiateCheckout no clique de botão para a Cakto (R$ 67). A compra (Purchase) é da Cakto, não daqui. -->
 <script>
@@ -368,13 +382,29 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
         <!-- O botão de compra aparece quando o vídeo chega em 1:00 (data-revelar-no-video, em segundos de vídeo).
              O link "Não desejo no momento" aparece quando o vídeo acaba. Sem JS, os dois já aparecem. -->
         <section class="cta" id="cta" data-revelar-apos="0" data-revelar-no-video="60" data-campo="cta_atraso">
-            <a class="botao botao--compra" href="https://pay.cakto.com.br/37io3rh_1445559" data-campo="botao_link">
-                <span data-campo="botao_texto">Quero o Gestor</span>
-            </a>
+            <!-- Botão de 1 clique da Cakto (Gerador de Upsell, produto do indicador, oferta 37io3rh), colocado em 2026-12-13 a pedido da dona.
+                 Aceitou: /gestor-upsell/metodo/. Recusou: /gestor-upsell/kit/. Quem pagou o indicador no cartão compra sem digitar o cartão de novo. -->
+            <cakto-upsell-buttons class="cakto-botoes">
+                <cakto-upsell-accept
+                    bg-color="#0f7865"
+                    text-color="#ffffff"
+                    upsell-accept-url="https://edlainelima.github.io/gestor-upsell/metodo/"
+                    offer-id="37io3rh"
+                    app-base-url="https://app.cakto.com.br"
+                    offer-type="upsell"
+                    upsell-reject-url="https://edlainelima.github.io/gestor-upsell/kit/"
+                >Quero o Gestor</cakto-upsell-accept>
+            </cakto-upsell-buttons>
+            <noscript><a class="botao botao--compra" href="https://pay.cakto.com.br/37io3rh_1445559">Quero o Gestor</a></noscript>
         </section>
         <section class="recusa" data-revelar-no-fim>
-            <a class="recusa__link" href="kit/" data-campo="recusa_link">Não desejo no momento</a>
+            <cakto-upsell-buttons class="cakto-botoes">
+                <cakto-upsell-reject
+                    upsell-reject-url="https://edlainelima.github.io/gestor-upsell/kit/"
+                >Não desejo no momento</cakto-upsell-reject>
+            </cakto-upsell-buttons>
         </section>
+        <script src="https://caktoscripts.nyc3.cdn.digitaloceanspaces.com/upsell.js" defer></script>
     </main>
 
     <!-- ================= RODAPÉ ================= -->
