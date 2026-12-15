@@ -332,6 +332,19 @@ cakto-upsell-reject::part(button) {
 fbq('init','2349332092520390');
 fbq('track','PageView');
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="https://pay.cakto.com.br/"]');if(!a)return;fbq('track','InitiateCheckout',{value:67,currency:'BRL',content_name:'Gestor Trader Inteligente',content_type:'product'})});
+
+/* Avisos ao pixel por etapa do funil (2026-12-15, pedido da dona): quem abriu a página, viu o botão, clicou em sim ou em não. */
+(function(){var N='UpsellGestor',vez={};function ev(x,p){if(vez[x])return;vez[x]=1;try{fbq('trackCustom',N+x,p||{})}catch(_){}}
+ev('Abriu');
+function depois(){var b=document.querySelector('cakto-upsell-accept, .botao--compra');
+if(b&&'IntersectionObserver'in window){new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting&&e.target.offsetParent!==null){ev('ViuBotao');o.disconnect()}})},{threshold:.5}).observe(b)}
+document.addEventListener('click',function(e){var t=e.target;if(!t.closest)return;
+if(t.closest('a[href^="https://pay.cakto.com.br/"]')){ev('ClicouSim')}
+else if(t.closest('cakto-upsell-accept')){ev('ClicouSim');try{fbq('track','InitiateCheckout',{value:67,currency:'BRL',content_name:N})}catch(_){}}
+else if(t.closest('cakto-upsell-reject, .recusa__link')){ev('ClicouNao')}},true);
+var v=document.querySelector('.video__player');if(v){v.addEventListener('play',function(){ev('VideoPlay')});v.addEventListener('timeupdate',function(){if(v.currentTime>=60)ev('Video1min')});v.addEventListener('ended',function(){ev('VideoFim')})}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',depois);else depois();
+})();
 </script>
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=2349332092520390&amp;ev=PageView&amp;noscript=1"></noscript>
 </head>
